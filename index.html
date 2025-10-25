@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Hotel Dorado Plaza Bogotá - Luis Matias</title>
+  <meta name="description" content="Reserva tus habitaciones y servicios en el Hotel Dorado Plaza Bogotá."/>
+
+  <style>
+    :root{
+      --bg:#2f2b26;        /* Elegant Charcoal */
+      --panel:#3a352f;
+      --card:#423c35;
+      --text:#fef8da;      /* Cream tone */
+      --accent:#bfa14a;    /* Luxurious Gold */
+      --muted:#c5bfa8;
+      --ok:#bfa14a;
+      --warn:#dc3545;
+      --info:#556b8e;      /* Deep Navy Blue accent */
+      --border:#5a5246;
+    }
+
+    *{box-sizing:border-box;}
+    body{
+      font-family:"Georgia",serif;
+      background:var(--bg);
+      color:var(--text);
+      margin:0;
+      padding:20px;
+      text-align:center;
+    }
+
+    header{
+      background:var(--panel);
+      padding:20px;
+      border-radius:12px;
+      margin-bottom:20px;
+      border:1px solid var(--border);
+    }
+
+    h1{
+      color:var(--accent);
+      margin:0;
+      font-size:1.8em;
+      letter-spacing:1px;
+    }
+
+    p{
+      color:var(--muted);
+    }
+
+    .filtros{
+      margin-top:10px;
+    }
+
+    select{
+      background:var(--card);
+      color:var(--text);
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:8px 10px;
+    }
+
+    #productos{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+      gap:16px;
+      margin-top:20px;
+    }
+
+    .producto{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:10px;
+      padding:12px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.3);
+      transition:transform 0.2s ease;
+    }
+
+    .producto:hover{
+      transform:translateY(-3px);
+    }
+
+    .producto img{
+      width:100%;
+      height:160px;
+      object-fit:cover;
+      border-radius:6px;
+    }
+
+    .producto h3{
+      margin:8px 0 4px;
+      color:var(--accent);
+      font-size:1.1em;
+    }
+
+    .producto p{
+      margin:0;
+      color:var(--muted);
+    }
+
+    .producto button{
+      background:var(--ok);
+      border:none;
+      color:#2f2b26;
+      padding:8px 12px;
+      margin-top:8px;
+      border-radius:6px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    .producto button:hover{
+      background:#d1b35f;
+    }
+
+    .carrito{
+      background:var(--panel);
+      padding:20px;
+      border-radius:12px;
+      display:inline-block;
+      text-align:left;
+      border:1px solid var(--border);
+      box-shadow:0 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .carrito h2{
+      color:var(--accent);
+      margin-top:0;
+    }
+
+    #lista-carrito{
+      list-style:none;
+      padding:0;
+      margin:10px 0;
+    }
+
+    #lista-carrito li{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:8px;
+      padding:8px 10px;
+      margin-bottom:8px;
+    }
+
+    .qty button{
+      border:1px solid var(--border);
+      background:transparent;
+      color:var(--text);
+      border-radius:4px;
+      padding:3px 7px;
+      cursor:pointer;
+    }
+
+    .remove{
+      background:var(--warn);
+      color:white;
+      border:none;
+      border-radius:6px;
+      padding:5px 8px;
+      cursor:pointer;
+    }
+
+    .totales p{
+      margin:6px 0;
+    }
+
+    .acciones{
+      display:flex;
+      gap:10px;
+      margin-top:10px;
+      flex-wrap:wrap;
+    }
+
+    .vaciar{
+      background:var(--warn);
+      color:white;
+      border:none;
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    .finalizar{
+      background:var(--accent);
+      color:#2f2b26;
+      border:none;
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    .pago{
+      margin-top:14px;
+      background:var(--card);
+      padding:12px;
+      border-radius:10px;
+      border:1px solid var(--border);
+    }
+
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Hotel Dorado Plaza Bogotá - Luis Matias</h1>
+    <p>🌆 Reserva tu estadía y servicios con comodidad</p>
+  </header>
+
+  <main>
+    <section id="productos"></section>
+
+    <section class="carrito">
+      <h2>🧾 Carrito de Compras (<span id="cantidad-carrito">0</span>)</h2>
+      <ul id="lista-carrito"></ul>
+
+      <div class="totales">
+        <p>Subtotal: <strong id="subtotal-text">$0</strong></p>
+        <p>Impuestos: <strong id="impuestos-text">$0</strong></p>
+        <p>Total: <strong id="total-text">$0</strong></p>
+      </div>
+
+      <div class="acciones">
+        <button id="btn-vaciar" class="vaciar">🧼 Vaciar</button>
+        <button id="btn-finalizar" class="finalizar">✅ Finalizar</button>
+      </div>
+
+      <div class="pago">
+        <h3>💳 Pagar con PayPal</h3>
+        <div id="paypal-button-container" style="display:none;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=COP"></script>
+  <script>
+    const MONEDA = 'COP';
+    const LOCALE = 'es-CO';
+    const TAX_RATE = 0.19;
+
+    const productos = [
+      {id:1,nombre:"Habitación Estándar Individual",precio:100000,img:"https://cf.bstatic.com/xdata/images/hotel/max1024x768/338833482.jpg?k=bbd5b88430ecb12344580f6d7797ecc63716f246bc9740b5af1143afe536ff39&o="},
+      {id:2,nombre:"Habitación Estándar Doble",precio:125000,img:"https://cf.bstatic.com/xdata/images/hotel/max1024x768/338832966.jpg?k=1fa0935e60661a9e9299165f9451ab975ed59ef34fe1ed45f41ab091b93f257f&o="},
+      {id:3,nombre:"Habitación Twin",precio:130000,img:"https://cf.bstatic.com/xdata/images/hotel/max1024x768/338833262.jpg?k=ce5e9dc362a137d32935edf0264d6cbfb5fdfac6bac4f926ea38f285f4dbfa9c&o="},
+      {id:4,nombre:"Habitación Familiar",precio:180000,img:"https://cf.bstatic.com/xdata/images/hotel/max1024x768/338833337.jpg?k=dae2f235f91df398755808e550ed7854057c6ddb4b79995ccb5c3d8b4743e5e3&o="},
+      {id:5,nombre:"Shuttle Bus (ida y vuelta)",precio:70000,img:"https://th.bing.com/th/id/OIP.ylQmu87YK_52AISXYN0RQAHaEg?w=318&h=193&c=7&r=0&o=7&pid=1.7&rm=3"}
+    ];
+
+    const money = new Intl.NumberFormat(LOCALE,{style:'currency',currency:MONEDA});
+    let carrito = new Map();
+
+    const el = {
+      contProds: document.getElementById('productos'),
+      lista: document.getElementById('lista-carrito'),
+      subtotal: document.getElementById('subtotal-text'),
+      impuestos: document.getElementById('impuestos-text'),
+      total: document.getElementById('total-text'),
+      cantidad: document.getElementById('cantidad-carrito'),
+      btnVaciar: document.getElementById('btn-vaciar'),
+      btnFinal: document.getElementById('btn-finalizar'),
+      paypal: document.getElementById('paypal-button-container')
+    };
+
+    function renderProductos(){
+      el.contProds.innerHTML='';
+      productos.forEach(p=>{
+        const card=document.createElement('div');
+        card.className='producto';
+        card.innerHTML=`
+          <img src="${p.img}" alt="${p.nombre}">
+          <h3>${p.nombre}</h3>
+          <p>${money.format(p.precio)}</p>
+          <button data-add="${p.id}">Agregar al carrito</button>`;
+        el.contProds.appendChild(card);
+      });
+    }
+
+    function persist(){ localStorage.setItem('carrito', JSON.stringify(Array.from(carrito.entries()))); }
+    function load(){ const data = localStorage.getItem('carrito'); if(data) carrito = new Map(JSON.parse(data)); }
+
+    function totales(){
+      const subtotal = [...carrito.values()].reduce((a,i)=>a+i.precio*i.cantidad,0);
+      const impuestos = subtotal*TAX_RATE;
+      const total = subtotal+impuestos;
+      const cantidad = [...carrito.values()].reduce((a,i)=>a+i.cantidad,0);
+      return {subtotal,impuestos,total,cantidad};
+    }
+
+    function pintarCarrito(){
+      el.lista.innerHTML='';
+      carrito.forEach(it=>{
+        const li=document.createElement('li');
+        li.innerHTML=`
+          <span>${it.nombre}</span>
+          <div class="qty">
+            <button data-dec="${it.id}">-</button>
+            <span>${it.cantidad}</span>
+            <button data-inc="${it.id}">+</button>
+            <button class="remove" data-del="${it.id}">❌</button>
+          </div>`;
+        el.lista.appendChild(li);
+      });
+      const {subtotal,impuestos,total,cantidad}=totales();
+      el.subtotal.textContent=money.format(subtotal);
+      el.impuestos.textContent=money.format(impuestos);
+      el.total.textContent=money.format(total);
+      el.cantidad.textContent=cantidad;
+      el.paypal.style.display=total>0?'block':'none';
+      renderPayPal(total);
+    }
+
+    function add(id){const p=productos.find(x=>x.id===id);if(!p)return;const it=carrito.get(id);if(it)it.cantidad++;else carrito.set(id,{...p,cantidad:1});persist();pintarCarrito();}
+    function dec(id){const it=carrito.get(id);if(!it)return;it.cantidad--;if(it.cantidad<=0)carrito.delete(id);persist();pintarCarrito();}
+    function del(id){carrito.delete(id);persist();pintarCarrito();}
+
+    document.addEventListener('click',e=>{
+      if(e.target.dataset.add)add(+e.target.dataset.add);
+      if(e.target.dataset.inc)add(+e.target.dataset.inc);
+      if(e.target.dataset.dec)dec(+e.target.dataset.dec);
+      if(e.target.dataset.del)del(+e.target.dataset.del);
+    });
+
+    el.btnVaciar.addEventListener('click',()=>{if(confirm('Vaciar carrito?')){carrito.clear();persist();pintarCarrito();}});
+    el.btnFinal.addEventListener('click',()=>{if(carrito.size===0)return alert('Carrito vacío');alert('✅ Gracias por su reserva');carrito.clear();persist();pintarCarrito();});
+
+    let paypalRenderedTotal=null;
+    function renderPayPal(total){
+      if(!window.paypal)return;
+      if(total<=0){el.paypal.innerHTML='';paypalRenderedTotal=null;return;}
+      if(paypalRenderedTotal===total)return;
+      paypalRenderedTotal=total;
+      el.paypal.innerHTML='';
+      paypal.Buttons({
+        createOrder:(d,a)=>a.order.create({purchase_units:[{amount:{value:total.toFixed(2),currency_code:MONEDA}}]}),
+        onApprove:(d,a)=>a.order.capture().then(x=>{alert('Pago aprobado, gracias '+(x.payer.name.given_name||''));carrito.clear();persist();pintarCarrito();}),
+        onError:(err)=>alert('Error en el pago: '+err.message)
+      }).render('#paypal-button-container');
+    }
+
+    (function init(){
+      renderProductos();
+      load();
+      pintarCarrito();
+    })();
+  </script>
+</body>
+</html>
